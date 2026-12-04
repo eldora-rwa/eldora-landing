@@ -1,0 +1,95 @@
+name: ci-staging
+
+# Staging (eldora.dev) runs the landing from main, like production does. The
+# old `staging` branch stopped receiving work in September, so eldora.dev kept
+# serving that build long after main moved on.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Its own group: sharing ci-production.yml's group would let the two cancel each other.
+concurrency:
+  group: ci-staging-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/eldora-rwa/eldora-landing/eldora-stag/eldora-landing-stag
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pushes to main and pull requests into main publish :<git-sha>, so
+      # argocd-image-updater (updateStrategy newest-build, allowTags
+      # ^[0-9a-f]{40}$) rolls the build onto the staging cluster. The newest
+      # PR build wins staging until the next push — intentional, as for the
+      # client. A manual dispatch on another branch builds but never pushes.
+      # :latest stays a human-facing "staging = main HEAD" pointer.
+      - name: Resolve tags
+        id: tags
+        run: |
+          # On pull_request, github.sha is the throwaway merge commit; tag the
+          # PR head instead so the image maps to a commit that exists.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "sha=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ github.ref }}" = "refs/heads/main" ] \
+            || [ "${{ github.base_ref }}" = "main" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ github.ref }}" = "refs/heads/main" ] \
+            && [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "latest=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Vite inlines VITE_* at build time. `vite build --mode staging` (see
+      # Dockerfile) loads .env.staging, which is gitignored and written here.
+      # VITE_APP_URL also makes the build point app.eldora.do references at
+      # the staging app (vite.config.ts).
+      - name: Write .env.staging
+        run: |
+          cat > .env.staging <<'ENV'
+          VITE_API_BASE_URL=https://api.eldora.dev
+          VITE_APP_URL=https://app.eldora.dev
+          ENV
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        if: steps.tags.outputs.publish == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Lint and the production build already run in ci-production.yml; the image build
+      # below is the staging build.
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ steps.tags.outputs.publish == 'true' }}
+          build-args: |
+            BUILD_MODE=staging
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.tags.outputs.sha }}
+            ${{ steps.tags.outputs.latest == 'true' && format('{0}:latest', env.IMAGE) || '' }}
+          cache-from: type=gha,scope=staging
+          cache-to: type=gha,mode=max,scope=staging
