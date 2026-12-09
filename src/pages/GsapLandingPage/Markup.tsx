@@ -1,7 +1,40 @@
 import eldoraLogo from "@/assets/images/eldora-logo.svg";
 import { siteAsset } from "@/assets/siteAssets";
+import type { CSSProperties } from "react";
+
+const userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent;
+const isIOSBrowser =
+  /iPad|iPhone|iPod/.test(userAgent) ||
+  (typeof navigator !== "undefined" &&
+    navigator.platform === "MacIntel" &&
+    navigator.maxTouchPoints > 1);
+const isSafari =
+  /Safari/.test(userAgent) &&
+  !/Chrome|Chromium|CriOS|Edg|FxiOS|OPR/.test(userAgent);
+const needsWebKitAlphaMask = isIOSBrowser || isSafari;
+
+// WebKit drops VP8/VP9 WebM alpha, so reuse the transparent poster as a mask.
+function alphaMaskStyle(poster: string): CSSProperties | undefined {
+  if (!needsWebKitAlphaMask) return undefined;
+
+  const maskImage = `url("${poster}")`;
+  return {
+    maskImage,
+    maskMode: "alpha",
+    maskPosition: "center",
+    maskRepeat: "no-repeat",
+    maskSize: "100% 100%",
+    WebkitMaskImage: maskImage,
+    WebkitMaskPosition: "center",
+    WebkitMaskRepeat: "no-repeat",
+    WebkitMaskSize: "100% 100%",
+  };
+}
 
 export default function GsapLandingMarkup() {
+  const globePoster = siteAsset("eldora-globe-poster.png");
+  const clockPoster = siteAsset("eldora-clock-poster.png");
+
   return (
     <>
       <header className="nav" id="nav">
@@ -32,7 +65,8 @@ export default function GsapLandingMarkup() {
               loop={true}
               playsInline={true}
               preload="auto"
-              poster={siteAsset("eldora-globe-poster.png")}
+              poster={globePoster}
+              style={alphaMaskStyle(globePoster)}
             >
               <source
                 src={siteAsset("eldora-globe-engraved-alpha.webm")}
@@ -385,7 +419,8 @@ export default function GsapLandingMarkup() {
                   loop={true}
                   playsInline={true}
                   preload="auto"
-                  poster={siteAsset("eldora-clock-poster.png")}
+                  poster={clockPoster}
+                  style={alphaMaskStyle(clockPoster)}
                 >
                   <source
                     src={siteAsset("eldora-clock-engraved-alpha.webm")}
