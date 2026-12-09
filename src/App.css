@@ -1,0 +1,7 @@
+.route-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: #182740;
+  font-family: "DM Sans", sans-serif;
+}
