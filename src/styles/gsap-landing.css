@@ -73,7 +73,7 @@ LAYOUT: 1200 grid from the 1440 desktop frame, stacks under 1000px
 .gsap-landing .pie-center span{font-size:16px;line-height:27px;letter-spacing:-.02em}
 .gsap-landing .pie .lg{position:absolute;width:40px;height:40px;border-radius:50%;border:2.6px solid #fff;box-shadow:0 6px 6px rgba(0,0,0,.15);background:#fff center/cover;translate:-50% -50%;pointer-events:none}
 .gsap-landing .card-caption{position:absolute;left:0;right:0;top:412px;text-align:center;font:500 14px/21px var(--sans);color:#5E6673}
-.gsap-landing .popup{position:absolute;left:-178px;top:305px;width:246px;padding:12px;border-radius:16px;background:#fff;border:1px solid rgba(26,26,26,.06);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);text-align:left;z-index:3;pointer-events:none}
+.gsap-landing .popup{position:absolute;left:-178px;top:305px;width:246px;padding:12px;border-radius:16px;background:#fff;border:1px solid rgba(26,26,26,.06);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);text-align:left;z-index:3;pointer-events:none;opacity:0;visibility:hidden}
 .gsap-landing .popup .pc{display:flex;align-items:center;gap:6px;font-size:16px;line-height:27px;letter-spacing:-.02em}
 .gsap-landing .popup .pc i{width:10px;height:10px;border-radius:50%;flex:none}
 .gsap-landing .popup .pt{margin-top:8px;display:flex;align-items:center;gap:10px;height:37px;padding:0 8px;border:1px solid rgba(26,26,26,.06);border-radius:12px;background:rgba(255,255,255,.36)}
