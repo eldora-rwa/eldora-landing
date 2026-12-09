@@ -90,7 +90,8 @@ function setupLandingPage(root: HTMLElement) {
     SLEEVES.forEach((s, i) => {
       const a1 = a + (s.w / 100) * 2 * Math.PI;
       mids.push((a + a1) / 2);
-      paths += `<path class="slice" data-i="${i}" d="${arc(c, c, R, r, a, a1)}" fill="${s.c}" stroke="#fff" stroke-width="${sw}"/>`;
+      const interaction = cls === "lg" ? ` tabindex="0" aria-label="${s.cat}: ${s.nm}, ${s.w}%"` : "";
+      paths += `<path class="slice" data-i="${i}" d="${arc(c, c, R, r, a, a1)}" fill="${s.c}" stroke="#fff" stroke-width="${sw}"${interaction}/>`;
       a = a1;
     });
     svg.innerHTML = `<defs><mask id="m${size}"><circle cx="${c}" cy="${c}" r="${(R + r) / 2}" fill="none" stroke="#fff" stroke-width="${R - r + sw * 2}" stroke-dasharray="${Math.PI * (R + r)}" stroke-dashoffset="${Math.PI * (R + r)}" transform="rotate(-90 ${c} ${c})" class="sweep"/></mask></defs><g mask="url(#m${size})">${paths}</g>`;
@@ -288,37 +289,25 @@ function setupLandingPage(root: HTMLElement) {
         },
         1.1,
       )
-      .fromTo(
-        "#popup",
-        { autoAlpha: 0, x: -24 },
-        { autoAlpha: isM() ? 0 : 1, x: 0, duration: 0.8 },
-        1.5,
-      )
       .from(
         ".nav-shell > *",
         { opacity: 0, y: -12, duration: 0.8, stagger: 0.06 },
         0.1,
       );
     gsap.set($$("#pieSvg .slice"), { svgOrigin: "166 166" });
-    gsap.to("#popup", {
-      y: -8,
-      duration: 2.6,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-    });
-
     /* ---------- 4. pie hover ---------- */
     const slices = $$("#pieSvg .slice"),
       lgs = $$("#pie .lg"),
       popup = $("#popup");
     let morphP = 0,
-      resting = true;
+      resting = true,
+      activeSlice = -1;
     const defaultPop = { left: -178, top: 305 };
     function hoverSlice(i) {
-      if (morphP > 0.02) return;
+      if (morphP > 0.02 || activeSlice === i) return;
       resting = false;
-      if (isM()) gsap.to(popup, { autoAlpha: 1, duration: 0.3 });
+      activeSlice = i;
+      gsap.to(popup, { autoAlpha: 1, duration: 0.3, overwrite: "auto" });
       slices.forEach((s, k) => {
         gsap.to(s, {
           scale: k === i ? 1.06 : 1,
@@ -363,22 +352,25 @@ function setupLandingPage(root: HTMLElement) {
     function leavePie() {
       if (resting) return;
       resting = true;
+      activeSlice = -1;
       slices.forEach((s) => {
         gsap.to(s, { scale: 1, duration: 0.5, ease: "expo.out" });
         s.classList.remove("dim");
       });
       lgs.forEach((l) => gsap.to(l, { scale: 1, duration: 0.4 }));
-      fillPopup(6);
       gsap.to(popup, {
         ...defaultPop,
-        autoAlpha: isM() || morphP > 0.02 ? 0 : 1,
+        autoAlpha: 0,
         duration: 0.6,
         ease: "expo.out",
       });
     }
     slices.forEach((s, i) => {
-      listen(s, "mouseenter", () => hoverSlice(i));
+      listen(s, "pointermove", (e) => {
+        if (e.pointerType === "mouse" || e.pointerType === "pen") hoverSlice(i);
+      });
       listen(s, "focus", () => hoverSlice(i));
+      listen(s, "blur", leavePie);
       listen(s, "click", (e) => {
         e.stopPropagation();
         hoverSlice(i);
@@ -542,7 +534,7 @@ function setupLandingPage(root: HTMLElement) {
             if (s.progress <= 0.02 && popHidden) {
               popHidden = false;
               gsap.to(popup, {
-                autoAlpha: isM() ? 0 : 1,
+                autoAlpha: 0,
                 x: 0,
                 duration: 0.4,
                 overwrite: "auto",
