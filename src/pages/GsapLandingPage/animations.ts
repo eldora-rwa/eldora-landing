@@ -3,9 +3,10 @@
 // @ts-nocheck
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CHIPS, PARTNERS, SLEEVES, TEAM, TICKS } from "../data/landingData";
-import ICONS from "../data/landing/icons.json";
-import MAP from "../data/landing/mapdata.json";
+import { siteAsset } from "../../assets/siteAssets";
+import { CHIPS, PARTNERS, SLEEVES, TEAM, TICKS } from "../../data/landingData";
+import ICONS from "../../data/landing/icons.json";
+import MAP from "../../data/landing/mapdata.json";
 
 export function initializeLandingPage(root: HTMLElement) {
   let cleanup: (() => void) | undefined;
@@ -46,18 +47,18 @@ function setupLandingPage(root: HTMLElement) {
   /* ---------- build DOM ---------- */
   const tkHTML = TICKS.map(([s, p, c, l]) => {
     const up = c[0] === "+";
-    return `<div class="tk"><img src="/assets/logo-${l}.webp" alt="">${s}<span>${p}</span><span class="chg ${up ? "up" : "dn"}">${c}${icon(up ? "trendUp" : "trendDown")}</span></div>`;
+    return `<div class="tk"><img src="${siteAsset(`logo-${l}.webp`)}" alt="">${s}<span>${p}</span><span class="chg ${up ? "up" : "dn"}">${c}${icon(up ? "trendUp" : "trendDown")}</span></div>`;
   }).join("");
   $("#tickTrack").innerHTML = tkHTML + tkHTML + tkHTML;
   const pHTML = PARTNERS.map(
-    ([n, f, c]) => `<img class="${c}" src="/assets/${f}" alt="${n}">`,
+    ([n, f, c]) => `<img class="${c}" src="${siteAsset(f)}" alt="${n}">`,
   ).join("");
   $("#partTrack").innerHTML = pHTML + pHTML;
   $("#chipRows").innerHTML = CHIPS.map((r) => {
     const h = r
       .map(
         ([t, l]) =>
-          `<span class="chip"><img src="/assets/logo-${l}.webp" alt="">${t}</span>`,
+          `<span class="chip"><img src="${siteAsset(`logo-${l}.webp`)}" alt="">${t}</span>`,
       )
       .join("");
     return `<div class="chiprow">${h}${h}${h}</div>`;
@@ -98,7 +99,7 @@ function setupLandingPage(root: HTMLElement) {
       d.className = cls;
       d.style.left = ((c + R * 0.985 * Math.cos(m)) / size) * 100 + "%";
       d.style.top = ((c + R * 0.985 * Math.sin(m)) / size) * 100 + "%";
-      d.style.backgroundImage = `url(/assets/logo-${SLEEVES[i].lg}.webp)`;
+      d.style.backgroundImage = `url("${siteAsset(`logo-${SLEEVES[i].lg}.webp`)}")`;
       d.dataset.i = i;
       host.appendChild(d);
     });
@@ -244,7 +245,7 @@ function setupLandingPage(root: HTMLElement) {
     makeNav();
     ScrollTrigger.create({
       trigger: "#why",
-      start: "top 70%",
+      start: "top 90%",
       onEnter: () => navTween.play(),
       onLeaveBack: () => navTween.reverse(),
     });
@@ -457,10 +458,10 @@ function setupLandingPage(root: HTMLElement) {
           logo.alt = "";
           logo.loading = "lazy";
           logo.src = localCoinLogos[coin.symbol.toLowerCase()]
-            ? `/assets/logo-${localCoinLogos[coin.symbol.toLowerCase()]}.webp`
+            ? siteAsset(`logo-${localCoinLogos[coin.symbol.toLowerCase()]}.webp`)
             : typeof coin.image === "string"
               ? coin.image
-              : "/assets/logo-btc.webp";
+              : siteAsset("logo-btc.webp");
           const price = document.createElement("span");
           price.textContent = usd.format(coin.current_price);
           const changeValue = Number(coin.price_change_percentage_24h);
@@ -1048,3 +1049,4 @@ function setupLandingPage(root: HTMLElement) {
       ScrollTrigger.removeEventListener("refreshInit", refreshInitHandler);
   };
 }
+

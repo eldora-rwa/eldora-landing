@@ -1,7 +1,4 @@
-import teamTeiv from "../assets/images/team/tiev.avif";
-import teamLiam from "../assets/images/team/liam.jpg";
-import teamJason from "../assets/images/team/jason.jpg";
-import teamRose from "../assets/images/team/rose.jpg";
+import { team as teamMembers } from "@/constants";
 
 export const SLEEVES = [
   {
@@ -123,52 +120,11 @@ export const PARTNERS = [
   ["Persona", "p-persona.webp", "s"],
   ["Zerion", "p-zerion.webp", "s"],
 ];
-export const TEAM = [
-  [
-    "Theophane Rame",
-    "CEO & Founder",
-    "/assets/team-theo.webp",
-    "https://www.linkedin.com/in/theo-rame/",
-  ],
-  [
-    "Vincent Dupy",
-    "Strategic Advisor & Board Member",
-    "/assets/team-vincent.webp",
-    "https://www.linkedin.com/in/vincent-dupy-1385ab35/",
-  ],
-  [
-    "Julien P.",
-    "Advisor",
-    "/assets/team-julien.webp",
-    "https://www.linkedin.com/in/julien-passa/",
-  ],
-  [
-    "Nicolai Reinbold",
-    "Advisor",
-    "/assets/team-nicolai.webp",
-    "https://www.linkedin.com/in/nicolai-reinbold-30aa1995/",
-  ],
-  [
-    "Le Do",
-    "CMO",
-    "/assets/team-ledo.webp",
-    "https://www.linkedin.com/in/lledo111/",
-  ],
-  ["0xMike", "Head of Engineering", "/assets/team-mike.webp", ""],
-  [
-    "Tracy",
-    "Product Owner",
-    "/assets/team-tracy.webp",
-    "https://www.linkedin.com/in/tracy-pham-222485264/",
-  ],
-  ["Teiv", "Technical Lead", teamTeiv, ""],
-  ["Liam", "Development & Operation Developer", teamLiam, ""],
-  ["Jason Hoang", "Frontend Developer", teamJason, ""],
-  [
-    "Lynn",
-    "Content Specialist",
-    "/assets/team-lynn.webp",
-    "https://www.linkedin.com/in/nguyễn-linh",
-  ],
-  ["Rose", "Community Manager", teamRose, ""],
-];
+export const TEAM = teamMembers.map(({ name, position, image, url }) => [
+  name,
+  position.replace(/\s*\n\s*/g, " "),
+  image,
+  url ?? "",
+]);
+
+

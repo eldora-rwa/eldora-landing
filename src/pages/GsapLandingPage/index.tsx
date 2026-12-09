@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
-import { initializeLandingPage } from "../hooks/landingAnimations";
-import GsapLandingMarkup from "./GsapLandingMarkup";
-import "./gsap-landing.css";
+import { initializeLandingPage } from "./animations";
+import GsapLandingMarkup from "./Markup";
+import "../../styles/gsap-landing.css";
 
 export default function GsapLandingPage() {
   const landingRef = useRef<HTMLDivElement>(null);
@@ -18,3 +18,4 @@ export default function GsapLandingPage() {
     </div>
   );
 }
+

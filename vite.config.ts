@@ -55,14 +55,6 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       mode !== "production" && nonProductionSite(mode, VITE_APP_URL),
     ],
-    build: {
-      rollupOptions: {
-        input: {
-          landing: path.resolve(__dirname, "index.html"),
-          help: path.resolve(__dirname, "help.html"),
-        },
-      },
-    },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

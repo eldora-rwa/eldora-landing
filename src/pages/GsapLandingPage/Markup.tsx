@@ -1,17 +1,20 @@
+import eldoraLogo from "@/assets/images/eldora-logo.svg";
+import { siteAsset } from "@/assets/siteAssets";
+
 export default function GsapLandingMarkup() {
   return (
     <>
       <header className="nav" id="nav">
         <div className="nav-shell" id="navShell">
           <a href="#top" aria-label="Eldora home">
-            <img className="nav-logo" src="/assets/logo.svg" alt="Eldora" />
+            <img className="nav-logo" src={eldoraLogo} alt="Eldora" />
           </a>
           <nav className="nav-links" aria-label="Primary">
             <a href="#why">{"Why Eldora"}</a>
             <a href="#markets">{"Markets"}</a>
             <a href="#estate">{"The Estate"}</a>
             <a href="#pricing">{"Pricing"}</a>
-            <a href="help.html#faq">{"FAQ"}</a>
+            <a href="/help#faq">{"FAQ"}</a>
           </nav>
           <a className="btn" href="https://app.eldora.do/">
             {"Launch App"}
@@ -29,10 +32,10 @@ export default function GsapLandingMarkup() {
               loop={true}
               playsInline={true}
               preload="auto"
-              poster="/assets/eldora-globe-poster.png"
+              poster={siteAsset("eldora-globe-poster.png")}
             >
               <source
-                src="/assets/eldora-globe-engraved-alpha.webm"
+                src={siteAsset("eldora-globe-engraved-alpha.webm")}
                 type="video/webm"
               />
             </video>
@@ -61,7 +64,7 @@ export default function GsapLandingMarkup() {
                   <div className="dark-layer" id="darkLayer">
                     <img
                       className="mac"
-                      src="/assets/macbook.webp"
+                      src={siteAsset("macbook.webp")}
                       alt="Eldora Build plan dashboard on a laptop"
                     />
                   </div>
@@ -382,10 +385,10 @@ export default function GsapLandingMarkup() {
                   loop={true}
                   playsInline={true}
                   preload="auto"
-                  poster="/assets/eldora-clock-poster.png"
+                  poster={siteAsset("eldora-clock-poster.png")}
                 >
                   <source
-                    src="/assets/eldora-clock-engraved-alpha.webm"
+                    src={siteAsset("eldora-clock-engraved-alpha.webm")}
                     type="video/webm"
                   />
                 </video>
@@ -462,11 +465,11 @@ export default function GsapLandingMarkup() {
                     id="chains"
                     aria-label="Supported networks"
                   >
-                    <img src="/assets/logo-n-eth.webp" alt="Ethereum" />
-                    <img src="/assets/logo-n-base.webp" alt="Base" />
-                    <img src="/assets/logo-n-polygon.webp" alt="Polygon" />
-                    <img src="/assets/logo-n-arb.webp" alt="Arbitrum" />
-                    <img src="/assets/logo-n-bnb.webp" alt="BNB Chain" />
+                    <img src={siteAsset("logo-n-eth.webp")} alt="Ethereum" />
+                    <img src={siteAsset("logo-n-base.webp")} alt="Base" />
+                    <img src={siteAsset("logo-n-polygon.webp")} alt="Polygon" />
+                    <img src={siteAsset("logo-n-arb.webp")} alt="Arbitrum" />
+                    <img src={siteAsset("logo-n-bnb.webp")} alt="BNB Chain" />
                   </div>
                 </div>
               </article>
@@ -836,8 +839,8 @@ export default function GsapLandingMarkup() {
                 <h5>{"Quick Links"}</h5>
                 <a href="#why">{"About Us"}</a>
                 <a href="#estate">{"How It Works"}</a>
-                <a href="help.html">{"Documentation"}</a>
-                <a href="help.html">{"Help Centre"}</a>
+                <a href="/help">{"Documentation"}</a>
+                <a href="/help">{"Help Centre"}</a>
               </div>
               <div>
                 <h5>{"Legal"}</h5>
@@ -853,31 +856,31 @@ export default function GsapLandingMarkup() {
                 <h5>{"Community"}</h5>
                 <div className="soc">
                   <a href="https://x.com/eldoraglobal" aria-label="X">
-                    <img src="/assets/social-s1.svg" alt="" />
+                    <img src={siteAsset("social-s1.svg")} alt="" />
                   </a>
                   <a href="https://discord.gg/YhbyU5g64Y" aria-label="Discord">
-                    <img src="/assets/social-s2.svg" alt="" />
+                    <img src={siteAsset("social-s2.svg")} alt="" />
                   </a>
                   <a href="https://t.me/Eldoracommunity" aria-label="Telegram">
-                    <img src="/assets/social-s3.svg" alt="" />
+                    <img src={siteAsset("social-s3.svg")} alt="" />
                   </a>{" "}
                   <a
                     href="https://www.linkedin.com/company/eldora-rwa/"
                     aria-label="LinkedIn"
                   >
-                    <img src="/assets/social-s4.svg" alt="" />
+                    <img src={siteAsset("social-s4.svg")} alt="" />
                   </a>
                   <a
                     href="https://substack.com/@eldoraglobal"
                     aria-label="Substack"
                   >
-                    <img src="/assets/social-s5.svg" alt="" />
+                    <img src={siteAsset("social-s5.svg")} alt="" />
                   </a>
                   <a
                     href="https://www.youtube.com/@eldoraglobal"
                     aria-label="YouTube"
                   >
-                    <img src="/assets/social-s6.svg" alt="" />
+                    <img src={siteAsset("social-s6.svg")} alt="" />
                   </a>
                 </div>
               </div>
@@ -891,9 +894,10 @@ export default function GsapLandingMarkup() {
           </div>
         </div>
         <div className="wordmark">
-          <img id="wordmark" src="/assets/footer-wordmark.svg" alt="" />
+          <img id="wordmark" src={siteAsset("footer-wordmark.svg")} alt="" />
         </div>
       </footer>
     </>
   );
 }
+
