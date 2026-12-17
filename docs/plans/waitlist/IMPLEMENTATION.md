@@ -15,7 +15,7 @@ Hỗ trợ deep link /waitlist?tab=business để mở sẵn Business. Không c�
 
 ## API
 
-POST {VITE_API_BASE_URL}/platform-whitelist/register, Content-Type application/json, body chính xác { email } cho cả hai tab. Trim email, kiểm tra format, xử lý lỗi HTTP/network/timeout, chống submit lặp, abort khi rời route.
+POST {VITE_API_BASE_URL}/api/platform-whitelist/register, Content-Type application/json, body chính xác { email } cho Personal. Staging gọi https://api.eldora.dev/api/platform-whitelist/register. Business đang disabled, không gọi API. Trim email, kiểm tra format, xử lý lỗi HTTP/network/timeout, chống submit lặp, abort khi rời route.
 
 Business name được validate và giữ trong state UI/success. Contract hiện tại không có field lưu businessName hoặc phân loại personal/business. Nội dung success Business theo Figma; chưa xác minh live khả năng gửi email confirmation của backend. Không sử dụng endpoint early-access cũ.
 
