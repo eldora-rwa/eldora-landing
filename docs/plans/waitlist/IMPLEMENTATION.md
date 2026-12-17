@@ -4,6 +4,8 @@ Ngày 2026-12-18, theo plan đã duyệt và API user cung cấp.
 
 Cập nhật theo yêu cầu tiếp theo: toàn bộ text UI đổi thành Waitlist. Business chưa có API nên nút đăng ký hiển thị “Coming soon”, disabled, và submit handler chặn Business (bao gồm submit bằng Enter hoặc requestSubmit). Chỉ Personal gọi API. Các ghi nhận kiểm tra và contract cho cả hai tab bên dưới thuộc phiên triển khai ban đầu.
 
+Hỗ trợ deep link /waitlist?tab=business để mở sẵn Business. Không có tab hoặc giá trị không hợp lệ mở Personal. Chuyển tab cập nhật query string, giữ các param khác và đồng bộ khi Back/Forward; dữ liệu form vẫn được giữ trong phiên.
+
 - Route lazy /waitlist; card desktop 1000×540 và layout một cột trên mobile.
 - Shadcn Tabs, Card, Field, Input, Button, Alert, Spinner; một form và một success component dùng chung theo cấu hình Personal/Business.
 - Reuse logo wordmark và video sẵn có. Check SVG lấy từ cache Figma; poster trích từ video local.

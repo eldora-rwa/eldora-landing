@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import logo from "@/assets/imgs/logo-app.svg";
 import {
   Card,
@@ -25,7 +25,10 @@ import { WaitlistSuccess } from "./WaitlistSuccess";
 const kinds: WaitlistKind[] = ["personal", "business"];
 
 export default function WaitlistPage() {
-  const [tab, setTab] = useState<WaitlistKind>("personal");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab: WaitlistKind =
+    searchParams.get("tab") === "business" ? "business" : "personal";
+  const pendingTabNavigation = useRef<WaitlistKind | null>(null);
   const [forms, setForms] = useState<Record<WaitlistKind, WaitlistFormState>>(
     () => ({
       personal: createFormState(),
@@ -33,6 +36,10 @@ export default function WaitlistPage() {
     }),
   );
   const requests = useRef<Partial<Record<WaitlistKind, AbortController>>>({});
+
+  useEffect(() => {
+    pendingTabNavigation.current = null;
+  }, [tab]);
 
   useEffect(() => {
     const controllers = requests.current;
@@ -43,6 +50,9 @@ export default function WaitlistPage() {
   }, []);
 
   function selectTab(next: WaitlistKind) {
+    // Radix can notify from both mouse-down and focus before the URL updates.
+    if (next === tab || next === pendingTabNavigation.current) return;
+    pendingTabNavigation.current = next;
     setForms((previous) => {
       if (previous[next].email) return previous;
       return {
@@ -50,7 +60,18 @@ export default function WaitlistPage() {
         [next]: { ...previous[next], email: previous[tab].email.trim() },
       };
     });
-    setTab(next);
+    setSearchParams(
+      (previous) => {
+        const params = new URLSearchParams(previous);
+        if (next === "business") {
+          params.set("tab", "business");
+        } else {
+          params.delete("tab");
+        }
+        return params;
+      },
+      { preventScrollReset: true },
+    );
   }
 
   function updateField(
