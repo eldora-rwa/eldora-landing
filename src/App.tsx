@@ -7,6 +7,7 @@ import eldoraLogo from "@/assets/images/eldora-logo.svg";
 const EldoraPage = lazy(() => import("./pages/EldoraPage"));
 const GsapLandingPage = lazy(() => import("./pages/GsapLandingPage/index"));
 const HelpPage = lazy(() => import("./pages/HelpPage"));
+const WaitlistPage = lazy(() => import("./pages/WaitlistPage"));
 
 function RouteLoading() {
   return (
@@ -24,6 +25,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/waitlist"
+          element={
+            <Suspense fallback={<RouteLoading />}>
+              <WaitlistPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/"
           element={

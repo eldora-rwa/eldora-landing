@@ -1,6 +1,8 @@
 import eldoraLogo from "@/assets/images/eldora-logo.svg";
 import { siteAsset } from "@/assets/siteAssets";
 import type { CSSProperties } from "react";
+import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
 
 const userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent;
 const isIOSBrowser =
@@ -87,9 +89,14 @@ export default function GsapLandingMarkup() {
                 {"allocation."}
               </span>
             </h1>
-            <a className="btn lg hx" href="https://app.eldora.do/">
-              {"Launch App"}
-            </a>
+            <div className="hero-actions hx">
+              <a className="btn lg" href="https://app.eldora.do/">
+                {"Launch App"}
+              </a>
+              <Button asChild variant="outline" className="btn lg hero-waitlist">
+                <Link to="/waitlist">Join Waitlist</Link>
+              </Button>
+            </div>
           </div>
           <div className="estate-wrap" id="estateWrap">
             <div id="estateMove">
