@@ -209,6 +209,220 @@ body {
   touch-action: none;
 }
 
+/* Waitlist uses the Figma palette without changing the landing page theme. */
+.waitlist-page {
+  --background: #ffffff;
+  --foreground: #001333;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: #2f5fe8;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f6;
+  --secondary-foreground: #1e2229;
+  --muted: #f5f7fa;
+  --muted-foreground: #5e6b80;
+  --accent: #1e22290a;
+  --accent-foreground: var(--foreground);
+  --border: #1e222914;
+  --input: var(--border);
+  --ring: var(--primary);
+  --waitlist-secondary-text: #4b566a;
+  --waitlist-positive: #00894e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 40px 24px;
+  color: var(--foreground);
+  font: 400 17px/28px "Geist", "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.waitlist-page *,
+.waitlist-page *::before,
+.waitlist-page *::after { box-sizing: border-box; }
+
+.waitlist-background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: #02050b;
+  pointer-events: none;
+}
+
+.waitlist-background video,
+.waitlist-background-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.waitlist-background video { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .waitlist-background video { display: none; }
+}
+.waitlist-tabs { width: min(100%, 1000px); }
+
+.waitlist-card {
+  display: grid;
+  grid-template-columns: 388px minmax(0, 1fr);
+  gap: 60px;
+  min-height: 540px;
+  padding: 40px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: none;
+}
+
+.waitlist-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--muted);
+}
+
+.waitlist-sidebar-heading { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.waitlist-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.waitlist-brand { flex-shrink: 0; display: flex; align-items: center; min-height: 19px; }
+.waitlist-brand img { display: block; width: 100px; height: auto; }
+
+.waitlist-page [data-slot="tabs-list"] {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.waitlist-page [data-slot="tabs-trigger"] {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font: 500 14px/20px "Geist", sans-serif;
+  box-shadow: none;
+}
+
+.waitlist-page [data-slot="tabs-trigger"][data-state="active"] {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.waitlist-sidebar h1 {
+  margin: 0;
+  color: var(--foreground);
+  font: 600 64px/68px "Geist", sans-serif;
+  letter-spacing: -1.6px;
+}
+
+.waitlist-sidebar h1 span,
+.waitlist-sidebar [data-slot="card-description"] span { display: block; }
+
+.waitlist-sidebar [data-slot="card-description"] {
+  width: 100%;
+  margin: 0;
+  color: var(--foreground);
+  font: inherit;
+}
+
+.waitlist-content { display: flex; min-width: 0; padding: 0; }
+.waitlist-panel { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; margin: 0; }
+.waitlist-panel[data-state="inactive"] { display: none; }
+.waitlist-fields { gap: 16px; }
+.waitlist-fields [data-slot="field"] { gap: 6px; }
+
+.waitlist-control {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 1px solid var(--input);
+  border-radius: 12px;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.waitlist-control:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 15%, transparent); }
+.waitlist-fields [data-invalid="true"] .waitlist-control { border-color: var(--destructive); }
+.waitlist-control [data-slot="field-label"] { color: var(--foreground); font: 400 13px/20px "Geist", sans-serif; }
+.waitlist-control [data-slot="input"] {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  box-shadow: none;
+  outline: none;
+}
+
+.waitlist-control [data-slot="input"]::placeholder { color: var(--waitlist-secondary-text); opacity: 1; }
+.waitlist-fields [data-slot="field-error"] { font-size: 13px; line-height: 20px; }
+
+.waitlist-page .waitlist-button {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: 600 16px/24px "Geist", sans-serif;
+  white-space: normal;
+  text-align: center;
+}
+
+.waitlist-page .waitlist-button:disabled { cursor: wait; }
+.waitlist-page a:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.waitlist-legal { display: block; padding: 0; color: var(--waitlist-secondary-text); font: 400 13px/20px "Geist", sans-serif; }
+.waitlist-legal p { margin: 0; }
+.waitlist-legal a { color: var(--foreground); text-decoration: underline; text-underline-offset: 2px; }
+
+.waitlist-success { display: flex; flex-direction: column; justify-content: center; gap: 24px; margin: auto 0; min-width: 0; }
+.waitlist-success-personal { max-width: 447px; width: 100%; }
+.waitlist-success-message { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.waitlist-success-icon { display: grid; flex-shrink: 0; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--waitlist-positive); }
+.waitlist-success-icon img { display: block; }
+.waitlist-success h2 { margin: 0; font: 600 40px/46px "Geist", sans-serif; letter-spacing: -0.8px; }
+.waitlist-success h2:focus { outline: none; }
+.waitlist-success p { margin: 0; overflow-wrap: anywhere; }
+.waitlist-success-actions { display: flex; flex-direction: column; gap: 12px; }
+
+@media (min-width: 901px) and (max-width: 1079px) {
+  .waitlist-card { grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.1fr); gap: 32px; padding: 32px; }
+  .waitlist-brand-row { gap: 8px; }
+  .waitlist-page [data-slot="tabs-trigger"] { padding-inline: 12px; }
+}
+
+@media (max-width: 900px) {
+  .waitlist-tabs { max-width: 600px; }
+  .waitlist-card { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 32px; padding: 24px; }
+  .waitlist-sidebar { gap: 40px; }
+  .waitlist-sidebar h1 { font-size: 48px; line-height: 52px; letter-spacing: -1.2px; }
+  .waitlist-panel { gap: 40px; }
+  .waitlist-success { margin: 0; max-width: none; }
+}
+
+@media (max-width: 480px) {
+  .waitlist-page { padding: 24px 16px; }
+  .waitlist-card { gap: 24px; padding: 16px; border-radius: 28px; }
+  .waitlist-sidebar { gap: 28px; padding: 20px; border-radius: 20px; }
+  .waitlist-brand-row { flex-wrap: wrap; gap: 20px; }
+  .waitlist-sidebar h1 { font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+  .waitlist-sidebar [data-slot="card-description"] { font-size: 15px; line-height: 24px; }
+  .waitlist-success h2 { font-size: 32px; line-height: 38px; letter-spacing: -0.6px; }
+  .waitlist-success p { font-size: 16px; line-height: 26px; }
+}
+
 @layer utilities {
   .hover-glow:hover {
     box-shadow:

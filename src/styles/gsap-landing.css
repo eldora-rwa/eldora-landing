@@ -55,6 +55,9 @@ LAYOUT: 1200 grid from the 1440 desktop frame, stacks under 1000px
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(0,70,254,0)}100%{box-shadow:0 0 0 0 rgba(0,70,254,0)}}
 .gsap-landing .hero h1{font:400 clamp(44px,6vw,60px)/1.1 var(--serif);letter-spacing:-.04em;margin:0;color:var(--ink)}
 .gsap-landing .hero h1 span{display:block}
+.gsap-landing .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.gsap-landing .btn.lg.hero-waitlist{border:1px solid var(--blue2);background:#fff;color:var(--blue2);box-shadow:none}
+.gsap-landing .btn.lg.hero-waitlist:hover{background:var(--soft)}
 
 /* Allocation card (travels into section 2) */
 .gsap-landing .estate-wrap{position:relative;width:calc(432px*var(--s,1));height:calc(473px*var(--s,1));margin:clamp(20px,4svh,48px) auto 0;z-index:6}
