@@ -153,7 +153,7 @@ export function HeroSection() {
         <source src="/v4/hero.mp4" type="video/mp4" />
       </video>
       <div className="content">
-        <h1>Onchain Personalized Portfolio management.</h1>
+        <h1>Onchain Personalized Portfolio Management.</h1>
         <p className="tag" data-hero>
           Diversification starts with allocation.
         </p>
