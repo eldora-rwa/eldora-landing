@@ -51,7 +51,7 @@ export function BusinessSection() {
       <div className="wrap">
         <h2>Eldora Business</h2>
         <p className="sub">
-          Start with what your business needs. Add the rest as you grow.
+          Start with what your business needs.<br className="md:hidden" /> Add the rest as you grow.
         </p>
       </div>
       <div

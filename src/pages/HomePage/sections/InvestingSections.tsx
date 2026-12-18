@@ -124,7 +124,7 @@ export function AutoInvestSection() {
       <div className="wrap">
         <h2>Orbit. Auto Invest</h2>
         <p className="sub">
-          Auto-invest a little, every week. Pick a mix and a day,
+          Auto-invest a little, every week.<br className="md:hidden" /> Pick a mix and a day,
           <br />
           and Eldora buys it straight to your wallet.
         </p>
@@ -146,9 +146,9 @@ export function AutoInvestSection() {
 
 const flow = [
   ["i-bank.png", "Bank transfer", "SEPA, ACH, PIX, SPEI"],
-  ["i-account.png", "Eldora Account", "Details in your name"],
+  ["i-account.png", "Virtual Account", "Details in your name"],
   ["i-usdc.png", "USDC", "In your own wallet"],
-  ["i-estate.png", "The Estate, Orbit", "Invest in a tap"],
+  ["i-estate.png", "The Estate or Orbit", "Invest in a tap"],
   ["i-cards.png", "Withdraw", "To any bank, anytime"],
 ];
 const highlights = [
@@ -163,8 +163,8 @@ export function VirtualAccountSection() {
       <div className="wrap">
         <h2>Eldora Virtual Account</h2>
         <p className="sub">
-          Account details in your name. Get paid by bank transfer, invest in a
-          tap, withdraw anytime
+          Get paid by bank transfer, invest in a tap, withdraw anytime.<br/>
+Coming soon in January 2027
         </p>
         <div className="flow">
           {flow.map(([image, title, subtitle], i) => (
