@@ -8,7 +8,16 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
+import countries from "@/constants/list_country.json";
 import {
   waitlistContent,
   type WaitlistFieldName,
@@ -30,7 +39,7 @@ export function WaitlistForm({
   onSubmit,
 }: WaitlistFormProps) {
   const fields: WaitlistFieldName[] =
-    kind === "business" ? ["email", "businessName"] : ["email"];
+    kind === "business" ? ["fullName", "email", "businessName"] : ["email"];
 
   return (
     <form noValidate onSubmit={onSubmit} aria-busy={state.pending}>
@@ -47,23 +56,35 @@ export function WaitlistForm({
             >
               <div className="waitlist-control">
                 <FieldLabel htmlFor={id}>
-                  {isEmail ? "Email address" : "Business name"}
+                  {name === "fullName"
+                    ? "Full name"
+                    : isEmail
+                      ? "Email address"
+                      : "Business name"}
                 </FieldLabel>
                 <Input
                   id={id}
                   name={name}
                   type={isEmail ? "email" : "text"}
-                  autoComplete={isEmail ? "email" : "organization"}
+                  autoComplete={
+                    name === "fullName"
+                      ? "name"
+                      : isEmail
+                        ? "email"
+                        : "organization"
+                  }
                   autoCapitalize={isEmail ? "none" : "words"}
                   spellCheck={false}
                   placeholder={
-                    isEmail
-                      ? kind === "personal"
-                        ? "you@domain.com"
-                        : "you@company.com"
-                      : "Acme Labs"
+                    name === "fullName"
+                      ? "Jack Samson"
+                      : isEmail
+                        ? kind === "personal"
+                          ? "you@domain.com"
+                          : "you@company.com"
+                        : "Acme Labs"
                   }
-                  maxLength={isEmail ? 254 : 200}
+                  maxLength={isEmail ? 254 : name === "fullName" ? 100 : 200}
                   value={state[name]}
                   onChange={(event) => onChange(name, event.target.value)}
                   required
@@ -76,6 +97,54 @@ export function WaitlistForm({
             </Field>
           );
         })}
+        {kind === "business" && (
+          <Field
+            data-invalid={Boolean(state.fieldErrors.country)}
+            data-disabled={state.pending}
+          >
+            <div className="waitlist-control">
+              <FieldLabel htmlFor="waitlist-business-country">
+                Country
+              </FieldLabel>
+              <Select
+                name="country"
+                value={state.country}
+                onValueChange={(value) => onChange("country", value)}
+                disabled={state.pending}
+              >
+                <SelectTrigger
+                  id="waitlist-business-country"
+                  aria-invalid={Boolean(state.fieldErrors.country)}
+                  aria-describedby={
+                    state.fieldErrors.country
+                      ? "waitlist-business-country-error"
+                      : undefined
+                  }
+                >
+                  <SelectValue placeholder="Select a country" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {Object.entries(countries).map(([code, country]) => (
+                      <SelectItem
+                        key={code}
+                        value={code}
+                        className="hover:bg-muted focus:bg-muted focus:text-foreground"
+                      >
+                        {country}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            {state.fieldErrors.country && (
+              <FieldError id="waitlist-business-country-error">
+                {state.fieldErrors.country}
+              </FieldError>
+            )}
+          </Field>
+        )}
         <Button
           type="submit"
           className="waitlist-button"

@@ -10,7 +10,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { registerPlatformWhitelist } from "@/lib/platform-whitelist";
+import countries from "@/constants/list_country.json";
+import {
+  registerBusinessWhitelist,
+  registerPlatformWhitelist,
+} from "@/lib/platform-whitelist";
 import {
   createFormState,
   waitlistContent,
@@ -96,8 +100,10 @@ export default function WaitlistPage() {
     if (requests.current[kind]) return;
     const form = event.currentTarget;
     const registration = {
+      fullName: forms[kind].fullName.trim(),
       email: forms[kind].email.trim(),
       businessName: forms[kind].businessName.trim(),
+      country: forms[kind].country,
     };
     const fieldErrors: WaitlistFormState["fieldErrors"] = {};
     const emailControl = form.elements.namedItem("email") as HTMLInputElement;
@@ -107,19 +113,30 @@ export default function WaitlistPage() {
     ) {
       fieldErrors.email = "Please enter a valid email address.";
     }
-    if (kind === "business" && !registration.businessName) {
-      fieldErrors.businessName = "Please enter your business name.";
+    if (kind === "business") {
+      if (!registration.fullName) {
+        fieldErrors.fullName = "Please enter your full name.";
+      }
+      if (!registration.businessName) {
+        fieldErrors.businessName = "Please enter your business name.";
+      }
+      if (
+        !Object.prototype.hasOwnProperty.call(countries, registration.country)
+      ) {
+        fieldErrors.country = "Please select a country.";
+      }
     }
     if (Object.keys(fieldErrors).length) {
       setForms((previous) => ({
         ...previous,
         [kind]: { ...previous[kind], fieldErrors, error: "" },
       }));
-      (
-        form.elements.namedItem(
-          fieldErrors.email ? "email" : "businessName",
-        ) as HTMLInputElement
-      )?.focus();
+      const firstInvalid = (
+        ["fullName", "email", "businessName", "country"] as const
+      ).find((name) => fieldErrors[name]);
+      if (firstInvalid) {
+        document.getElementById(`waitlist-${kind}-${firstInvalid}`)?.focus();
+      }
       return;
     }
 
@@ -136,7 +153,11 @@ export default function WaitlistPage() {
       },
     }));
     try {
-      await registerPlatformWhitelist(registration.email, controller.signal);
+      if (kind === "business") {
+        await registerBusinessWhitelist(registration, controller.signal);
+      } else {
+        await registerPlatformWhitelist(registration.email, controller.signal);
+      }
       if (controller.signal.aborted) return;
       setForms((previous) => ({
         ...previous,
