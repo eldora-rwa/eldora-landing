@@ -1316,12 +1316,11 @@ html {
 .v4-home .qa.open button svg {
   transform: rotate(180deg);
 }
-.v4-home .qa .a {
-  overflow: hidden;
-  height: 0;
+.v4-home .qa [data-slot="accordion-content"] > div {
+  padding-bottom: 32px;
 }
-.v4-home .qa .a p {
-  padding: 0 40px 24px 0;
+.v4-home .qa [data-slot="accordion-content"] p {
+  padding-right: 40px;
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: 1.6;
   color: var(--muted);

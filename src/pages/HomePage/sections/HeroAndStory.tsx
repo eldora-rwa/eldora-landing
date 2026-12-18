@@ -65,6 +65,52 @@ export function HomeHeader() {
 
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Set both DOM properties and attributes before requesting Safari playback.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("muted", "");
+    video.playsInline = true;
+
+    const play = () => {
+      if (document.hidden || !video.paused) return;
+      const bounds = video.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+
+      // Autoplay may be denied by browser settings; retry on user interaction.
+      void video.play().catch(() => {});
+    };
+
+    video.addEventListener("loadeddata", play);
+    video.addEventListener("canplay", play);
+    document.addEventListener("visibilitychange", play);
+    window.addEventListener("pageshow", play);
+    document.addEventListener("touchend", play, { passive: true });
+    document.addEventListener("click", play);
+    document.addEventListener("keydown", play);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) play();
+    });
+    observer.observe(video);
+    play();
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("loadeddata", play);
+      video.removeEventListener("canplay", play);
+      document.removeEventListener("visibilitychange", play);
+      window.removeEventListener("pageshow", play);
+      document.removeEventListener("touchend", play);
+      document.removeEventListener("click", play);
+      document.removeEventListener("keydown", play);
+    };
+  }, []);
+
   useEffect(() => {
     if (!ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
@@ -96,11 +142,12 @@ export function HeroSection() {
   return (
     <header className="hero" id="top" ref={ref}>
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         poster="/v4/hero-poster.jpg"
       >
         <source src="/v4/hero.mp4" type="video/mp4" />
