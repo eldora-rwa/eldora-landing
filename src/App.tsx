@@ -5,7 +5,7 @@ import { EnvironmentBadge } from "./components/EnvironmentBadge";
 import eldoraLogo from "@/assets/images/eldora-logo.svg";
 
 const EldoraPage = lazy(() => import("./pages/EldoraPage"));
-const GsapLandingPage = lazy(() => import("./pages/GsapLandingPage/index"));
+const HomePage = lazy(() => import("./pages/HomePage"));
 const HelpPage = lazy(() => import("./pages/HelpPage"));
 const WaitlistPage = lazy(() => import("./pages/WaitlistPage"));
 
@@ -37,7 +37,7 @@ function App() {
           path="/"
           element={
             <Suspense fallback={<RouteLoading />}>
-              <GsapLandingPage />
+              <HomePage />
             </Suspense>
           }
         />
