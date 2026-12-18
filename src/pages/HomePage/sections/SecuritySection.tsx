@@ -26,28 +26,39 @@ const protections = [
 ];
 export function SecuritySection() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = hovered || focused;
   const touch = useRef<number | null>(null);
   useEffect(() => {
     if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     const id = window.setInterval(() => setActive((i) => (i + 1) % 3), 4000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, active]);
   return (
     <section
       className={`security center${paused ? " paused" : ""}`}
       id="security"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+      }}
     >
       <div className="wrap">
         <h2>We guide. You sign</h2>
         <div className="sec-grid">
           <div className="shields">
-            <div className="stack" aria-hidden="true">
+            <div className="stack">
               {protections.map((item, i) => (
-                <div
+                <button
+                  type="button"
+                  aria-label={`Show ${item.name}`}
+                  aria-pressed={active === i}
+                  aria-controls="security-deck"
+                  onClick={() => setActive(i)}
                   key={item.name}
                   className={`glass${active === i ? " on" : ""}`}
                   style={{
@@ -61,6 +72,9 @@ export function SecuritySection() {
               {protections.map((item, i) => (
                 <button
                   key={item.name}
+                  type="button"
+                  aria-pressed={active === i}
+                  aria-controls="security-deck"
                   className={`lab${active === i ? " on" : ""}`}
                   style={{ top: `calc(var(--sg) * ${i} + var(--sh) * .2)` }}
                   onClick={() => setActive(i)}
@@ -77,6 +91,7 @@ export function SecuritySection() {
           <div>
             <div
               className="deck"
+              id="security-deck"
               onTouchStart={(e) => {
                 touch.current = e.touches[0].clientX;
               }}
@@ -93,7 +108,9 @@ export function SecuritySection() {
                 <div
                   className="scard"
                   key={item.name}
+                  aria-hidden={active !== i}
                   style={{
+                    pointerEvents: active === i ? "auto" : "none",
                     zIndex: active === i ? 3 : i < active ? 1 : 2,
                     transform:
                       active === i
@@ -108,12 +125,22 @@ export function SecuritySection() {
                 </div>
               ))}
             </div>
-            <div className="sec-progress">
+            <div className="sec-progress" role="group" aria-label="Security layers">
               {protections.map((item, i) => (
-                <i
-                  key={`${item.name}-${active}`}
-                  className={i === active ? "active" : ""}
-                />
+                <button
+                  type="button"
+                  key={item.name}
+                  aria-label={`Select security layer ${i + 1}: ${item.name}`}
+                  aria-pressed={active === i}
+                  aria-controls="security-deck"
+                  onClick={() => setActive(i)}
+                >
+                  <i
+                    key={active}
+                    className={i === active ? "active" : ""}
+                    aria-hidden="true"
+                  />
+                </button>
               ))}
             </div>
             <div className="cnav">
