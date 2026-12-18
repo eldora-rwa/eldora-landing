@@ -2,6 +2,13 @@
 @import "tw-animate-css";
 
 @font-face {
+  font-family: "Geist";
+  src: url("/v4/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "PP Eiko";
   src: url("./assets/fonts/AbhayaLibre-Regular.ttf");
 }
@@ -68,7 +75,7 @@
   --color-cream-dark: var(--cream-dark);
 
   --font-eiko: "PP Eiko", serif;
-  --font-dmsans: "DM Sans", serif;
+  --font-dmsans: "Geist", system-ui, sans-serif;
 
   --color-primary-500: var(--primary-500);
   --color-primary-700: var(--primary-700);

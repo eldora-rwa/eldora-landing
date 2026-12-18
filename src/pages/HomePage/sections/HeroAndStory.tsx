@@ -50,7 +50,7 @@ export function HomeHeader() {
         <a href="#top" className="wordmark" aria-label="Eldora home" />
         <div className="links">
           <a href="#estate">The Estate</a>
-          <a href="#orbit">Auto Invest</a>
+          <a href="#orbit">Orbit</a>
           <a href="#account">Account</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>

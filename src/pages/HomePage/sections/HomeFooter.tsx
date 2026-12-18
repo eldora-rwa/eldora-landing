@@ -21,13 +21,19 @@ export function HomeFooter() {
               in one place.
             </p>
             <div className="stores">
-              <span className="store">
+              <a
+                className="store"
+                href="https://play.google.com/store/apps/details?id=do.eldora.app&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   src="/v4/badge-gplay.png"
                   alt="Google Play"
                   loading="lazy"
                 />
-              </span>
+              </a>
+              {/* App Store badge temporarily hidden.
               <span className="store">
                 <img
                   src="/v4/badge-appstore.png"
@@ -35,6 +41,7 @@ export function HomeFooter() {
                   loading="lazy"
                 />
               </span>
+              */}
             </div>
           </div>
           <div>
