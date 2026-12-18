@@ -402,9 +402,10 @@ body {
 
 .waitlist-success { display: flex; flex-direction: column; justify-content: center; gap: 24px; margin: auto 0; min-width: 0; }
 .waitlist-success-personal { max-width: 447px; width: 100%; }
-.waitlist-success-message { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.waitlist-success-message { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 16px; row-gap: 24px; }
 .waitlist-success-icon { display: grid; flex-shrink: 0; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--waitlist-positive); }
 .waitlist-success-icon img { display: block; }
+.waitlist-success-message p { grid-column: 1 / -1; }
 .waitlist-success h2 { margin: 0; font: 600 40px/46px "Geist", sans-serif; letter-spacing: -0.8px; }
 .waitlist-success h2:focus { outline: none; }
 .waitlist-success p { margin: 0; overflow-wrap: anywhere; }
