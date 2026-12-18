@@ -6,9 +6,37 @@ function responseMessage(data: unknown): string | undefined {
   }
 }
 
+export interface BusinessRegistration {
+  fullName: string;
+  email: string;
+  businessName: string;
+  country: string;
+}
+
 /** The personal waitlist API accepts email only. */
-export async function registerPlatformWhitelist(
-  email: string,
+export function registerPlatformWhitelist(email: string, signal: AbortSignal) {
+  return postRegistration(
+    "/api/platform-whitelist/register",
+    { email },
+    signal,
+  );
+}
+
+export function registerBusinessWhitelist(
+  registration: BusinessRegistration,
+  signal: AbortSignal,
+) {
+  const { fullName, email, businessName, country } = registration;
+  return postRegistration(
+    "/api/platform-whitelist/business/register",
+    { fullName, email, businessName, country },
+    signal,
+  );
+}
+
+async function postRegistration(
+  path: string,
+  body: Record<string, string>,
   signal: AbortSignal,
 ): Promise<void> {
   const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "");
@@ -29,13 +57,13 @@ export async function registerPlatformWhitelist(
   }, 20_000);
 
   try {
-    const response = await fetch(baseUrl + "/api/platform-whitelist/register", {
+    const response = await fetch(baseUrl + path, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify(body),
       signal: controller.signal,
     });
     const data: unknown = await response.json().catch(() => null);

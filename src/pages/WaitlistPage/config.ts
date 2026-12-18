@@ -1,9 +1,12 @@
 export type WaitlistKind = "personal" | "business";
-export type WaitlistFieldName = "email" | "businessName";
+export type WaitlistFieldName =
+  "fullName" | "email" | "businessName" | "country";
 
 export interface Registration {
+  fullName: string;
   email: string;
   businessName: string;
+  country: string;
 }
 
 export interface WaitlistFormState extends Registration {
@@ -15,8 +18,10 @@ export interface WaitlistFormState extends Registration {
 
 export function createFormState(): WaitlistFormState {
   return {
+    fullName: "",
     email: "",
     businessName: "",
+    country: "",
     pending: false,
     error: "",
     fieldErrors: {},
@@ -35,12 +40,9 @@ export const waitlistContent = {
   },
   business: {
     title: ["Join the", "Business", "Waitlist"],
-    description: [
-      "Tell us about your company.",
-      "Be the first 20 companies on Eldora and keep the Founder offer.",
-    ],
-    submitLabel: "Coming soon",
-    registrationEnabled: false,
+    description: ["Get your early access on Eldora Business"],
+    submitLabel: "Join Business Waitlist",
+    registrationEnabled: true,
     switchLabel: "Also join the Virtual Account Waitlist",
     nextTab: "personal",
   },
