@@ -29,7 +29,7 @@ export async function registerPlatformWhitelist(
   }, 20_000);
 
   try {
-    const response = await fetch(baseUrl + "/platform-whitelist/register", {
+    const response = await fetch(baseUrl + "/api/platform-whitelist/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
