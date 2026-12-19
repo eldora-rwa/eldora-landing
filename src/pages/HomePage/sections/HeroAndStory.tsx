@@ -153,13 +153,13 @@ export function HeroSection() {
         <source src="/v4/hero.mp4" type="video/mp4" />
       </video>
       <div className="content">
-        <h1>Onchain Personalized Portfolio Management.</h1>
+        <h1>Onchain Personalized Portfolio Management</h1>
         <p className="tag" data-hero>
-          Diversification starts with allocation.
+          Diversification starts with allocation
         </p>
         <p className="lead" data-hero>
           Get paid, invest automatically, pay anyone, and grow your wealth, from
-          one account linked to your own wallet.
+          one account linked to your own wallet
         </p>
         <div className="ctas" data-hero>
           <a className="btn btn-blue" href="https://app.eldora.do/">
