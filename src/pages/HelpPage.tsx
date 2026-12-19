@@ -4,7 +4,6 @@ import { FAQs } from "@/constants";
 import ICONS from "@/data/landing/icons.json";
 import eldoraLogo from "@/assets/images/eldora-logo.svg";
 import { siteAsset } from "@/assets/siteAssets";
-import { showEstateComingSoon } from "@/lib/estate";
 import "../styles/HelpPage.css";
 
 type Category = "start" | "invest" | "security" | "withdraw";
@@ -61,7 +60,7 @@ function HelpPage() {
   return <div className="help-page">
     <header className="nav"><div className={`nav-shell${isScrolled ? " scrolled" : ""}`} id="navShell">
       <Link to="/" aria-label="Eldora home"><img className="nav-logo" src={eldoraLogo} alt="Eldora" /></Link>
-      <nav className="nav-links" aria-label="Primary"><Link to="/#why">Why Eldora</Link><Link to="/#markets">Markets</Link><button type="button" onClick={showEstateComingSoon}>The Estate</button><Link to="/#pricing">Pricing</Link><a href="#faq">FAQ</a></nav>
+      <nav className="nav-links" aria-label="Primary"><Link to="/#why">Why Eldora</Link><Link to="/#markets">Markets</Link><Link to="/#estate">The Estate</Link><Link to="/#pricing">Pricing</Link><a href="#faq">FAQ</a></nav>
       <a className="btn" href="https://app.eldora.do/">Launch App</a>
     </div></header>
     <main className="wrap">

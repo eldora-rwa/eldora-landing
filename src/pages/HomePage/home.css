@@ -200,11 +200,11 @@ html {
   font-size: 14px;
   font-weight: 500;
 }
-.v4-home .links :is(a, button) {
+.v4-home .links a {
   opacity: 0.85;
   transition: opacity 0.2s;
 }
-.v4-home .links :is(a, button):hover {
+.v4-home .links a:hover {
   opacity: 1;
 }
 .v4-home .nav .btn {

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { showEstateComingSoon } from "@/lib/estate";
 import {
   ChevronDown,
   ChevronLeft,
@@ -50,7 +49,7 @@ export function HomeHeader() {
       <div className="in">
         <a href="#top" className="wordmark" aria-label="Eldora home" />
         <div className="links">
-          <button type="button" onClick={showEstateComingSoon}>The Estate</button>
+          <a href="#estate">The Estate</a>
           <a href="#orbit">Orbit</a>
           <a href="#account">Account</a>
           <a href="#pricing">Pricing</a>
