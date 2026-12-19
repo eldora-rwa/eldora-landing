@@ -1,0 +1,457 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/v4/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Eiko";
+  src: url("../assets/fonts/AbhayaLibre-Regular.ttf");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DMSANS_REGULAR.ttf");
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-navi-muted: var(--navi-muted);
+  --color-navi-light: var(--navi-light);
+  --color-navi-mid: var(--navi-mid);
+  --color-navi-base: var(--navi-base);
+  --color-navi-dark: var(--navi-dark);
+
+  --color-gold-pale: var(--gold-pale);
+  --color-gold-light: var(--gold-light);
+  --color-gold-base: var(--gold-base);
+  --color-gold-dark: var(--gold-dark);
+
+  --color-cream-white: var(--cream-white);
+  --color-cream-light: var(--cream-light);
+  --color-cream-mid: var(--cream-mid);
+  --color-cream-base: var(--cream-base);
+  --color-cream-dark: var(--cream-dark);
+
+  --font-eiko: "PP Eiko", serif;
+  --font-dmsans: "Geist", system-ui, sans-serif;
+
+  --color-primary-500: var(--primary-500);
+  --color-primary-700: var(--primary-700);
+  --color-neutral-base: var(--neutral-base);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  /* --accent: oklch(0.97 0 0); */
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Eldora colors usage */
+  --primary: #182740;
+  --primary-700: #182740;
+  --primary-500: #152640;
+  --neutral-base: #edebe7;
+  --accent: #be975b;
+
+  --navi-muted: oklch(0.6818 0.04 258.37);
+  --navi-light: oklch(0.4669 0.0901 259.02);
+  --navi-mid: oklch(0.3545 0.0683 257.76);
+  --navi-base: oklch(0.2729 0.051 260.17);
+  --navi-dark: oklch(0.2106 0.0322 254.92);
+
+  --gold-pale: oklch(0.8773 0.0525 82.25);
+  --gold-light: oklch(0.7767 0.0821 77.21);
+  --gold-base: oklch(0.6995 0.0908 77.18);
+  --gold-dark: oklch(0.5937 0.0851 78.41);
+
+  --cream-white: oklch(1 0 0);
+  --cream-light: oklch(0.9801 0.0034 67.78);
+  --cream-mid: oklch(0.9624 0.0062 75.41);
+  --cream-base: oklch(0.9415 0.0091 78.28);
+  --cream-dark: oklch(0.8758 0.0197 80.11);
+  --glow-blue: #478eff;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #be975b;
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-dmsans;
+  }
+  .flex-center {
+    @apply flex justify-center items-center gap-2;
+  }
+  .flex-between {
+    @apply flex justify-between items-center gap-2;
+  }
+  .flex-col-center {
+    @apply flex flex-col justify-center items-center gap-2;
+  }
+  .flex-start {
+    @apply flex justify-start items-center gap-2;
+  }
+  .flex-col-between {
+    @apply flex flex-col;
+  }
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: none;
+  touch-action: none;
+}
+
+/* Waitlist uses the Figma palette without changing the landing page theme. */
+.waitlist-page {
+  --background: #ffffff;
+  --foreground: #001333;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: #2f5fe8;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f6;
+  --secondary-foreground: #1e2229;
+  --muted: #f5f7fa;
+  --muted-foreground: #5e6b80;
+  --accent: #1e22290a;
+  --accent-foreground: var(--foreground);
+  --border: #1e222914;
+  --input: var(--border);
+  --ring: var(--primary);
+  --waitlist-secondary-text: #4b566a;
+  --waitlist-positive: #00894e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 40px 24px;
+  color: var(--foreground);
+  font: 400 17px/28px "Geist", "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.waitlist-page *,
+.waitlist-page *::before,
+.waitlist-page *::after { box-sizing: border-box; }
+
+.waitlist-background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: #02050b;
+  pointer-events: none;
+}
+
+.waitlist-background video,
+.waitlist-background-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.waitlist-background video { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .waitlist-background video { display: none; }
+}
+.waitlist-tabs { width: min(100%, 1000px); }
+
+.waitlist-card {
+  display: grid;
+  grid-template-columns: 388px minmax(0, 1fr);
+  gap: 60px;
+  min-height: 540px;
+  padding: 40px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: none;
+}
+
+.waitlist-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--muted);
+}
+
+.waitlist-sidebar-heading { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.waitlist-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.waitlist-brand { flex-shrink: 0; display: flex; align-items: center; min-height: 19px; }
+.waitlist-brand img { display: block; width: 100px; height: auto; }
+
+.waitlist-page [data-slot="tabs-list"] {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.waitlist-page [data-slot="tabs-trigger"] {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font: 500 14px/20px "Geist", sans-serif;
+  box-shadow: none;
+}
+
+.waitlist-page [data-slot="tabs-trigger"][data-state="active"] {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.waitlist-sidebar h1 {
+  margin: 0;
+  color: var(--foreground);
+  font: 600 64px/68px "Geist", sans-serif;
+  letter-spacing: -1.6px;
+}
+
+.waitlist-sidebar h1 span,
+.waitlist-sidebar [data-slot="card-description"] span { display: block; }
+
+.waitlist-sidebar [data-slot="card-description"] {
+  width: 100%;
+  margin: 0;
+  color: var(--foreground);
+  font: inherit;
+}
+
+.waitlist-content { display: flex; min-width: 0; padding: 0; }
+.waitlist-panel { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; margin: 0; }
+.waitlist-panel[data-state="inactive"] { display: none; }
+.waitlist-fields { gap: 16px; }
+.waitlist-fields [data-slot="field"] { gap: 6px; }
+
+.waitlist-control {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 1px solid var(--input);
+  border-radius: 12px;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.waitlist-control:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 15%, transparent); }
+.waitlist-fields [data-invalid="true"] .waitlist-control { border-color: var(--destructive); }
+.waitlist-control [data-slot="field-label"] { color: var(--foreground); font: 400 13px/20px "Geist", sans-serif; }
+.waitlist-control [data-slot="input"] {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  box-shadow: none;
+  outline: none;
+}
+
+.waitlist-control [data-slot="input"]::placeholder { color: var(--waitlist-secondary-text); opacity: 1; }
+.waitlist-control [data-slot="select-trigger"] {
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  box-shadow: none;
+}
+.waitlist-control [data-slot="select-trigger"][data-placeholder] { color: var(--waitlist-secondary-text); }
+.waitlist-control [data-slot="select-trigger"]:focus-visible { box-shadow: none; }
+.waitlist-fields [data-slot="field-error"] { font-size: 13px; line-height: 20px; }
+
+.waitlist-page .waitlist-button {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: 600 16px/24px "Geist", sans-serif;
+  white-space: normal;
+  text-align: center;
+}
+
+.waitlist-page .waitlist-button:disabled { cursor: wait; }
+.waitlist-page a:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.waitlist-legal { display: block; padding: 0; color: var(--waitlist-secondary-text); font: 400 13px/20px "Geist", sans-serif; }
+.waitlist-legal p { margin: 0; }
+.waitlist-legal a { color: var(--foreground); text-decoration: underline; text-underline-offset: 2px; }
+
+.waitlist-success { display: flex; flex-direction: column; justify-content: center; gap: 24px; margin: auto 0; min-width: 0; }
+.waitlist-success-personal { max-width: 447px; width: 100%; }
+.waitlist-success-message { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 16px; row-gap: 24px; }
+.waitlist-success-icon { display: grid; flex-shrink: 0; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--waitlist-positive); }
+.waitlist-success-icon img { display: block; }
+.waitlist-success-message p { grid-column: 1 / -1; }
+.waitlist-success h2 { margin: 0; font: 600 40px/46px "Geist", sans-serif; letter-spacing: -0.8px; }
+.waitlist-success h2:focus { outline: none; }
+.waitlist-success p { margin: 0; overflow-wrap: anywhere; }
+.waitlist-success-actions { display: flex; flex-direction: column; gap: 12px; }
+
+@media (min-width: 901px) and (max-width: 1079px) {
+  .waitlist-card { grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.1fr); gap: 32px; padding: 32px; }
+  .waitlist-brand-row { gap: 8px; }
+  .waitlist-page [data-slot="tabs-trigger"] { padding-inline: 12px; }
+}
+
+@media (max-width: 900px) {
+  .waitlist-tabs { max-width: 600px; }
+  .waitlist-card { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 32px; padding: 24px; }
+  .waitlist-sidebar { gap: 40px; }
+  .waitlist-sidebar h1 { font-size: 48px; line-height: 52px; letter-spacing: -1.2px; }
+  .waitlist-panel { gap: 40px; }
+  .waitlist-success { margin: 0; max-width: none; }
+}
+
+@media (max-width: 480px) {
+  .waitlist-page { padding: 24px 16px; }
+  .waitlist-card { gap: 24px; padding: 16px; border-radius: 28px; }
+  .waitlist-sidebar { gap: 28px; padding: 20px; border-radius: 20px; }
+  .waitlist-brand-row { flex-wrap: wrap; gap: 20px; }
+  .waitlist-sidebar h1 { font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+  .waitlist-sidebar [data-slot="card-description"] { font-size: 15px; line-height: 24px; }
+  .waitlist-success h2 { font-size: 32px; line-height: 38px; letter-spacing: -0.6px; }
+  .waitlist-success p { font-size: 16px; line-height: 26px; }
+}
+
+@layer utilities {
+  .hover-glow:hover {
+    box-shadow:
+      0px 0px 250px var(--glow-blue),
+      0px 0px 250px var(--glow-blue),
+      0px 0px 204.12px var(--glow-blue),
+      0px 0px 102.06px var(--glow-blue),
+      0px 0px 29.16px var(--glow-blue),
+      0px 0px 14.58px var(--glow-blue);
+  }
+}
