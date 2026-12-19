@@ -24,9 +24,9 @@ LAYOUT: 1200 grid from the help centre frame, one column on phones
 .help-page .nav-shell.scrolled{margin:16px auto 0;width:min(1200px,calc(100% - 32px));border-radius:999px;background:#fff;padding:0 32px;box-shadow:0 10px 30px -10px rgba(20,25,55,.18),0 0 0 1px rgba(20,25,55,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .help-page .nav-logo{width:64px;height:37px}
 .help-page .nav-links{display:flex;gap:32px;font-size:14px;letter-spacing:-.02em}
-.help-page .nav-links a{position:relative;padding:6px 0}
-.help-page .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
-.help-page .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.help-page .nav-links :is(a,button){position:relative;padding:6px 0}
+.help-page .nav-links :is(a,button)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.help-page .nav-links :is(a,button):hover::after{transform:scaleX(1);transform-origin:left}
 .help-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9999px;font:600 14px/20px var(--geist);color:#fff;background:var(--blue);height:37px;padding:0 24px;white-space:nowrap;justify-self:end;transition:translate .3s,background .3s}
 .help-page .btn:hover{background:#0038CC;translate:0 -1px}
 @media (max-width:900px){.help-page .nav-links{display:none}.help-page .nav-shell{--np:20px;grid-template-columns:1fr auto}.help-page .nav-shell.scrolled{padding:0 12px}}
