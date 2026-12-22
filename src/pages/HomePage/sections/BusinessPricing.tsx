@@ -101,46 +101,34 @@ export function BusinessSection() {
 
 const plans = [
   {
+    id: "account",
     name: "Account",
     description: "Your account, linked to your wallet",
-    monthly: 4.99,
-    cta: "Open your account",
+    prices: { monthly: 499, annual: 4990 },
     href: "https://app.eldora.do/",
-    features: [
+    cta: "Open your account",
+    benefits: [
       "Virtual account details in your name",
       "1 transfer included, then $2",
       "0.50% on fiat volume",
-      "DCA, Estate and Orbit at 1%",
+      "DCA and Estate and Orbit at 1%",
       "Tokenized stocks, swap and yield",
     ],
   },
   {
+    id: "analyst",
     name: "Analyst",
     description: "Lower fees and AI market analysis",
-    monthly: 9.99,
-    cta: "Get Analyst",
+    prices: { monthly: 999, annual: 9990 },
     href: "https://app.eldora.do/",
-    features: [
+    cta: "Get Analyst",
+    featured: true,
+    benefits: [
       "Everything in Account",
       "3 transfers included, then $2",
       "DCA, Estate and Orbit at 0.75%",
       "AI analysis, data and market signals",
       "Priority support and early access",
-    ],
-  },
-  {
-    name: "Business",
-    description: "Multi-currency account for crypto companies",
-    monthly: 20,
-    cta: "Book a demo",
-    href: "mailto:contact@eldora.do?subject=Eldora%20Business%20demo",
-    features: [
-      "Multi-currency business account",
-      "On-ramp and off-ramp in 7 currencies",
-      "Pay salaries and suppliers",
-      "Treasury yield, in your own wallet",
-      "DCA for idle treasury",
-      "5 transfers included, then $2",
     ],
   },
 ];
@@ -174,30 +162,28 @@ export function PricingSection() {
           </button>
         </div>
         <div className="plans" ref={rail}>
-          {plans.map((plan, i) => (
-            <div className={`plan${i === 1 ? " dark" : ""}`} key={plan.name}>
+          {plans.map((plan) => (
+            <div className={`plan${('featured' in plan && plan.featured) ? " dark" : ""}`} key={plan.id}>
               <div className="top">
                 <h4>{plan.name}</h4>
-                {i === 1 && <span className="popular">Popular</span>}
+                {('featured' in plan && plan.featured) && <span className="popular">Popular</span>}
               </div>
               <p className="d">{plan.description}</p>
               <div className="price">
                 <b>
                   $
-                  {(annual ? plan.monthly * 10 : plan.monthly).toFixed(
-                    plan.monthly === 20 ? 0 : 2,
-                  )}
+                  {((annual ? plan.prices.annual : plan.prices.monthly) / 100).toFixed(2)}
                 </b>
                 <small>/{annual ? "year" : "month"}</small>
               </div>
               <a
-                className={`btn ${i === 1 ? "btn-blue" : "btn-soft"}`}
+                className={`btn ${('featured' in plan && plan.featured) ? "btn-blue" : "btn-soft"}`}
                 href={plan.href}
               >
                 {plan.cta}
               </a>
               <ul>
-                {plan.features.map((feature) => (
+                {plan.benefits.map((feature) => (
                   <li key={feature}>
                     <Check size={14} strokeWidth={2.5} />
                     {feature}
@@ -219,11 +205,6 @@ export function PricingSection() {
             <ChevronRight size={18} />
           </button>
         </div>
-        <p className="billnote">
-          {annual
-            ? "12 months for the price of 10."
-            : "Billed monthly. Cancel anytime."}
-        </p>
       </div>
     </section>
   );
