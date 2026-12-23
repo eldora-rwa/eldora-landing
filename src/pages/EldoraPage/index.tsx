@@ -164,7 +164,7 @@ const contents = {
         `These Terms are governed by the laws of Switzerland and are under the exclusive jurisdiction of the courts of Zurich, unless otherwise required by mandatory local law.`,
       ],
 
-      [`15. Contact`]: [`hello@eldora.do`, `https://eldora.network/`],
+      [`15. Contact`]: [`hello@eldora.do`, `https://eldora.do/`],
     },
   },
   policy: {
@@ -172,7 +172,7 @@ const contents = {
     content: {
       "1. Data Controller": [
         `GDPR + Swiss FADP Compliant - Effective Date: May 19, 2026`,
-        `Eldora ("we", "us", "our") operates the website https://eldora.network/ and associated services. We comply with:`,
+        `Eldora ("we", "us", "our") operates the website https://eldora.do/ and associated services. We comply with:`,
         [
           "Swiss Federal Act on Data Protection (FADP, revised version in force since 1 September 2023)",
           "EU General Data Protection Regulation (GDPR, Regulation 2016/679)",
@@ -286,7 +286,7 @@ const contents = {
       ],
 
       "12. Changes to the Policy": [
-        `We may modify this Policy at any time. Material updates will be communicated via the Platform or email. The current version is always available at https://eldora.network/`,
+        `We may modify this Policy at any time. Material updates will be communicated via the Platform or email. The current version is always available at https://eldora.do/`,
       ],
 
       "13. Contact & Supervisory Authority": [
@@ -369,7 +369,7 @@ const contents = {
         `Nothing on the Platform constitutes financial, legal, or tax advice. You should seek independent professional advice before making any investment decision.`,
       ],
 
-      "9. Contact": ["hello@eldora.do", "https://eldora.network/"],
+      "9. Contact": ["hello@eldora.do", "https://eldora.do/"],
     },
   },
 } as const;
