@@ -1733,7 +1733,7 @@ export const documentContent: DocumentContent = {
     {
       type: "paragraph",
       style: "normal",
-      text: "Eldora operates https://eldora.network/ and associated services. We comply with the Swiss Federal Act on Data Protection (FADP, in force since 1 September 2023) and the EU General Data Protection Regulation (GDPR, Regulation 2016/679).",
+      text: "Eldora operates https://eldora.do/ and associated services. We comply with the Swiss Federal Act on Data Protection (FADP, in force since 1 September 2023) and the EU General Data Protection Regulation (GDPR, Regulation 2016/679).",
     },
     {
       type: "paragraph",
@@ -1908,7 +1908,7 @@ export const documentContent: DocumentContent = {
     {
       type: "paragraph",
       style: "normal",
-      text: "This Policy may be updated at any time. Material changes will be communicated via the Platform or email. Current version always available at https://eldora.network/. Privacy inquiries: hello@eldora.do. You may also lodge a complaint with the Swiss FDPIC or the relevant EU data protection authority in your country of residence.",
+      text: "This Policy may be updated at any time. Material changes will be communicated via the Platform or email. Current version always available at https://eldora.do/. Privacy inquiries: hello@eldora.do. You may also lodge a complaint with the Swiss FDPIC or the relevant EU data protection authority in your country of residence.",
     },
     {
       type: "paragraph",
@@ -2034,7 +2034,7 @@ export const documentContent: DocumentContent = {
         ["Channel", "Details"],
         ["In-App Chat", "Live support chat at app.eldora.do (coming soon)"],
         ["Email", "hello@eldora.do"],
-        ["Website", "https://eldora.network/"],
+        ["Website", "https://eldora.do/"],
         ["App", "app.eldora.do"],
         ["Twitter / X", "https://x.com/eldoraglobal"],
         ["Telegram", "Official community: t.me/Eldoracommunity"],
@@ -2084,7 +2084,7 @@ export const documentContent: DocumentContent = {
     {
       type: "paragraph",
       style: "normal",
-      text: "app.eldora.do · https://eldora.network/ · hello@eldora.do",
+      text: "app.eldora.do · https://eldora.do/ · hello@eldora.do",
     },
     {
       type: "paragraph",
