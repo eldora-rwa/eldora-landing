@@ -39,15 +39,6 @@ export function HomeFooter({ business }: { business: boolean }) {
                   loading="lazy"
                 />
               </a>
-              {business && (
-                <span className="store">
-                  <img
-                    src="/v4/business/badges/app-store.svg"
-                    alt="App Store"
-                    loading="lazy"
-                  />
-                </span>
-              )}
             </div>
           </div>
           <div>
