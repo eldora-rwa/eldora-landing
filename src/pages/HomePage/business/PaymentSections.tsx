@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import gsap from "gsap";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -120,7 +121,10 @@ const payments = [
           height="63"
           alt=""
         />
-        <strong>26,070 USDC</strong>In your company wallet
+        <strong aria-label="26,070 USDC">
+          <span aria-hidden="true">26,070</span> USDC
+        </strong>
+        In your company wallet
       </div>
     ),
   },
@@ -173,16 +177,148 @@ const features = [
 ];
 
 export function PaymentSections() {
+  const balance = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = balance.current;
+    if (!section) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const reveals = new Map<Element, gsap.core.Timeline>();
+      // Only stagger cards entering together. A swipe should start immediately.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          let delay = 0;
+          for (const entry of entries) {
+            const timeline = reveals.get(entry.target);
+            if (!timeline) continue;
+            if (entry.intersectionRatio < 0.2) {
+              timeline.pause();
+              continue;
+            }
+            if (timeline.time() > 0) {
+              timeline.resume();
+              continue;
+            }
+            timeline.delay(delay).restart(true);
+            if (entry.target.matches(".payment-card")) delay += 0.18;
+          }
+        },
+        { threshold: 0.2 },
+      );
+
+      section.querySelectorAll("h2, .payment-card").forEach((item) => {
+        const timeline = gsap.timeline({
+          paused: true,
+          defaults: { ease: "power2.out" },
+        });
+        timeline.from(item, { opacity: 0, y: 32, duration: 0.7 });
+        const rows = item.querySelectorAll("li");
+        const wallet = item.querySelector(".wallet img");
+        const amount = item.querySelector(".wallet span");
+        const bars = item.querySelectorAll(".growth-chart > div");
+        if (rows.length) {
+          timeline.from(
+            rows,
+            { opacity: 0, y: 14, scale: 0.94, duration: 0.45, stagger: 0.09 },
+            0.22,
+          );
+          const receipts = item.querySelector(".receipts");
+          const pulse = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });
+          pulse.to(rows, {
+            y: receipts ? -4 : -6,
+            scale: receipts ? 1.02 : 1.05,
+            duration: 0.34,
+            ease: "sine.inOut",
+            stagger: { each: receipts ? 0.85 : 0.32, repeat: 1, yoyo: true },
+          });
+          timeline.add(pulse, 1.4);
+        }
+        if (wallet && amount) {
+          const total = amount.textContent;
+          const counter = { value: 0 };
+          const format = new Intl.NumberFormat("en-US", {
+            maximumFractionDigits: 0,
+          });
+          timeline.from(
+            wallet,
+            { scale: 0.65, opacity: 0, ease: "back.out(1.6)", duration: 0.5 },
+            0.18,
+          );
+          timeline.to(
+            counter,
+            {
+              value: Number(total.replaceAll(",", "")),
+              duration: 1,
+              onUpdate: () => {
+                amount.textContent = format.format(counter.value);
+              },
+              onInterrupt: () => {
+                amount.textContent = total;
+              },
+            },
+            0,
+          );
+          timeline.to(
+            wallet,
+            {
+              y: -7,
+              duration: 1.35,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            },
+            1,
+          );
+        }
+        if (bars.length) {
+          timeline.from(
+            bars,
+            {
+              scaleY: 0,
+              transformOrigin: "bottom",
+              duration: 0.72,
+              stagger: 0.055,
+            },
+            0.25,
+          );
+          // Start at each column's tip, then let the lower tiles follow.
+          const wave = gsap.timeline({ repeat: -1, repeatDelay: 0.35 });
+          bars.forEach((bar, column) => {
+            wave.to(
+              bar.children,
+              {
+                y: (row) => -Math.max(3, 15 - row * 1.6),
+                duration: 0.32,
+                ease: "sine.inOut",
+                stagger: { each: 0.035, repeat: 1, yoyo: true },
+              },
+              column * 0.14,
+            );
+          });
+          timeline.add(wave, 1.5);
+        }
+        reveals.set(item, timeline);
+        observer.observe(item);
+      });
+      return () => observer.disconnect();
+    });
+    return () => media.revert();
+  }, []);
+
   return (
     <>
-      <section className="balance-section wrap center">
+      <section className="balance-section wrap center" ref={balance}>
         <h2>One balance. Every payment.</h2>
         <CardSlider name="payment step">
-          {payments.map(({ title, text, graphic }) => (
+          {payments.map(({ title, text, graphic }, index) => (
             <article className="payment-card" key={title}>
               <div className="payment-graphic">{graphic}</div>
               <h3>{title}</h3>
               <p>{text}</p>
+              {index < payments.length - 1 && (
+                <i className="conn" aria-hidden="true" />
+              )}
             </article>
           ))}
         </CardSlider>

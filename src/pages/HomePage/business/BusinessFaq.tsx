@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router";
+import { AsciiRipple } from "../components/AsciiRipple";
 import { FaqList } from "../sections/HomeFaqSection";
 import { businessWaitlist } from "./links";
 
@@ -45,6 +46,7 @@ export function BusinessFaq() {
           <FaqList items={questions} />
         </div>
         <div className="cta-box">
+          <AsciiRipple dots />
           <h2>Be one of the first companies on Eldora.</h2>
           <form
             onSubmit={(event) => {
