@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -36,40 +42,23 @@ const steps = [
   },
 ];
 
-export function HomeHeader() {
-  const [light, setLight] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setLight(window.scrollY >= window.innerHeight - 72);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <nav className={`nav${light ? " light" : ""}`} aria-label="Main">
-      <div className="in">
-        <a href="#top" className="wordmark" aria-label="Eldora home" />
-        <div className="links">
-          <a href="#estate">The Estate</a>
-          <a href="#orbit">Orbit</a>
-          <a href="#account">Account</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
-        </div>
-        <a className="btn btn-blue" href="https://app.eldora.do/">
-          Launch App
-        </a>
-      </div>
-    </nav>
-  );
-}
-
-export function HeroSection() {
+export function HeroFrame({
+  children,
+  partners,
+  business = false,
+}: {
+  children: ReactNode;
+  partners: ReactNode;
+  business?: boolean;
+}) {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
 
     // Set both DOM properties and attributes before requesting Safari playback.
     video.defaultMuted = true;
@@ -143,47 +132,65 @@ export function HeroSection() {
     <header className="hero" id="top" ref={ref}>
       <video
         ref={videoRef}
-        autoPlay
         muted
         loop
         playsInline
         preload="auto"
-        poster="/v4/hero-poster.jpg"
+        poster={
+          business ? "/v4/business/hero/hero-poster.jpg" : "/v4/hero-poster.jpg"
+        }
       >
-        <source src="/v4/hero.mp4" type="video/mp4" />
+        {business && (
+          <source src="/v4/business/hero/hero-bg.webm" type="video/webm" />
+        )}
+        <source
+          src={business ? "/v4/business/hero/hero-bg.mp4" : "/v4/hero.mp4"}
+          type="video/mp4"
+        />
       </video>
-      <div className="content">
-        <h1>Onchain Personalized Portfolio Management.</h1>
-        <p className="tag" data-hero>
-          Diversification starts with allocation.
-        </p>
-        <p className="lead" data-hero>
-          Get paid, invest automatically, pay anyone, and grow your wealth, from
-          one account linked to your own wallet.
-        </p>
-        <div className="ctas" data-hero>
-          <a className="btn btn-blue" href="https://app.eldora.do/">
-            Launch App
-          </a>
-          <a className="btn btn-white" href="/waitlist">
-            Join Waitlist
-          </a>
-        </div>
-      </div>
+      <div className="content">{children}</div>
       <div className="marquee" data-hero aria-label="Partners">
-        <div className="track">
-          <img src="/v4/partners-tight.png" alt="Eldora partners" />
-          <img src="/v4/partners-tight.png" alt="" aria-hidden="true" />
-        </div>
+        <div className="track">{partners}</div>
       </div>
     </header>
+  );
+}
+
+export function HeroSection() {
+  return (
+    <HeroFrame
+      partners={
+        <>
+          <img src="/v4/partners-tight.png" alt="Eldora partners" />
+          <img src="/v4/partners-tight.png" alt="" aria-hidden="true" />
+        </>
+      }
+    >
+      <h1>Onchain Personalized Portfolio Management.</h1>
+      <p className="tag" data-hero>
+        Diversification starts with allocation.
+      </p>
+      <p className="lead" data-hero>
+        Get paid, invest automatically, pay anyone, and grow your wealth, from
+        one account linked to your own wallet.
+      </p>
+      <div className="ctas" data-hero>
+        <a className="btn btn-blue" href="https://app.eldora.do/">
+          Launch App
+        </a>
+        <a className="btn btn-white" href="/waitlist">
+          Join Waitlist
+        </a>
+      </div>
+    </HeroFrame>
   );
 }
 
 export function StorySection() {
   const ref = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
-  useEffect(() => {
+  // Remove GSAP's pin wrapper before React unmounts the section on tab change.
+  useLayoutEffect(() => {
     if (!ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     gsap.registerPlugin(ScrollTrigger);
