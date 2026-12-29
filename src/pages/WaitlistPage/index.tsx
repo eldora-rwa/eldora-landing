@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import logo from "@/assets/imgs/logo-app.svg";
 import {
   Card,
@@ -29,6 +29,7 @@ import { WaitlistSuccess } from "./WaitlistSuccess";
 const kinds: WaitlistKind[] = ["personal", "business"];
 
 export default function WaitlistPage() {
+  const { state } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const tab: WaitlistKind =
     searchParams.get("tab") === "business" ? "business" : "personal";
@@ -36,7 +37,13 @@ export default function WaitlistPage() {
   const [forms, setForms] = useState<Record<WaitlistKind, WaitlistFormState>>(
     () => ({
       personal: createFormState(),
-      business: createFormState(),
+      business: {
+        ...createFormState(),
+        email:
+          tab === "business" && typeof state?.email === "string"
+            ? state.email
+            : "",
+      },
     }),
   );
   const requests = useRef<Partial<Record<WaitlistKind, AbortController>>>({});
@@ -194,7 +201,7 @@ export default function WaitlistPage() {
             <div className="waitlist-sidebar-heading">
               <div className="waitlist-brand-row">
                 <Link
-                  to="/"
+                  to={tab === "business" ? "/?tab=business" : "/"}
                   aria-label="Eldora home"
                   className="waitlist-brand"
                 >

@@ -17,18 +17,7 @@ export function FaqSection() {
             <br />
             answers.
           </h2>
-          <Accordion type="single" collapsible defaultValue="0">
-            {faqs.map((item, i) => (
-              <AccordionItem className="qa" key={item.title} value={`${i}`}>
-                <AccordionTrigger>
-                  {item.title.replace(/^\d+\.\s*/, "")}
-                </AccordionTrigger>
-                <AccordionContent>
-                  <p>{item.content}</p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqList items={faqs} defaultValue="0" />
         </div>
         <div className="cta-box">
           <AsciiRipple />
@@ -39,5 +28,28 @@ export function FaqSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function FaqList({
+  items,
+  defaultValue,
+}: {
+  items: { title: string; content: string }[];
+  defaultValue?: string;
+}) {
+  return (
+    <Accordion type="single" collapsible defaultValue={defaultValue}>
+      {items.map((item, i) => (
+        <AccordionItem className="qa" key={item.title} value={`${i}`}>
+          <AccordionTrigger>
+            {item.title.replace(/^\d+\.\s*/, "")}
+          </AccordionTrigger>
+          <AccordionContent>
+            <p>{item.content}</p>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }

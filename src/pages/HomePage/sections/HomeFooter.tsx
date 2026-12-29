@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { businessWaitlist, demoLink } from "../business/links";
 import { siteAsset } from "@/assets/siteAssets";
 
 const socialLinks = [
@@ -8,7 +10,7 @@ const socialLinks = [
   ["Substack", "social-s5.svg", "https://substack.com/@eldoraglobal"],
   ["YouTube", "social-s6.svg", "https://www.youtube.com/@eldoraglobal"],
 ] as const;
-export function HomeFooter() {
+export function HomeFooter({ business }: { business: boolean }) {
   return (
     <footer>
       <div className="wrap">
@@ -16,9 +18,9 @@ export function HomeFooter() {
           <div>
             <div className="wordmark" role="img" aria-label="Eldora" />
             <p className="about">
-              Onchain personalized portfolio management. Tailored asset
-              allocation, diversified global assets, and streamlined execution
-              in one place.
+              {business
+                ? "Receive, invest, grow and pay, without ever handing over your funds."
+                : "Onchain personalized portfolio management. Tailored asset allocation, diversified global assets, and streamlined execution in one place."}
             </p>
             <div className="stores">
               <a
@@ -28,40 +30,66 @@ export function HomeFooter() {
                 rel="noopener noreferrer"
               >
                 <img
-                  src="/v4/badge-gplay.png"
+                  src={
+                    business
+                      ? "/v4/business/badges/google-play.svg"
+                      : "/v4/badge-gplay.png"
+                  }
                   alt="Google Play"
                   loading="lazy"
                 />
               </a>
-              {/* App Store badge temporarily hidden.
-              <span className="store">
-                <img
-                  src="/v4/badge-appstore.png"
-                  alt="App Store"
-                  loading="lazy"
-                />
-              </span>
-              */}
+              {business && (
+                <span className="store">
+                  <img
+                    src="/v4/business/badges/app-store.svg"
+                    alt="App Store"
+                    loading="lazy"
+                  />
+                </span>
+              )}
             </div>
           </div>
           <div>
             <h5>Quick Links</h5>
             <ul>
-              <li>
-                <a href="#team">About Us</a>
-              </li>
-              <li>
-                <a href="#account">Eldora Account</a>
-              </li>
-              <li>
-                <a href="#business">Eldora Business</a>
-              </li>
-              <li>
-                <a href="/waitlist">Join Waitlist</a>
-              </li>
-              <li>
-                <a href="/help">Help Centre</a>
-              </li>
+              {business ? (
+                <>
+                  <li>
+                    <Link to="/">Eldora Personal</Link>
+                  </li>
+                  <li>
+                    <a href="#top">Eldora Business</a>
+                  </li>
+                  <li>
+                    <a href={demoLink}>Talk to sales</a>
+                  </li>
+                  <li>
+                    <a href={businessWaitlist}>Join the Waitlist</a>
+                  </li>
+                  <li>
+                    <a href="/help">Help Center</a>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <a href="#team">About Us</a>
+                  </li>
+                  <li>
+                    <a href="#account">Eldora Account</a>
+                  </li>
+                  <li>
+                    <Link to="/?tab=business">Eldora Business</Link>
+                  </li>
+                  <li>
+                    <a href="/waitlist">Join Waitlist</a>
+                  </li>
+                  <li>
+                    <a href="/help">Help Centre</a>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
           <div>
@@ -95,6 +123,12 @@ export function HomeFooter() {
             </div>
           </div>
         </div>
+        {business && (
+          <p className="disclaimer">
+            Eldora is a technology platform, not a bank, and does not take
+            deposits.
+          </p>
+        )}
         <div className="legal">
           <span>WeWorld Development AG</span>
           <span>DUNS: 480614187</span>
