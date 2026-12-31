@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import gsap from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { SLEEVES } from "@/data/landingData";
+import { showEstateComingSoon } from "@/lib/estate";
 import { DonutChart } from "../components/DonutChart";
 
 export function AllocationIntroSection() {
@@ -102,9 +103,9 @@ export function EstateSection() {
               <FeeChip text={fees[2]} />
             </div>
           </div>
-          <a className="btn btn-blue" href="https://app.eldora.do/my-way">
+          <button type="button" className="btn btn-blue" onClick={showEstateComingSoon}>
             Build your Estate
-          </a>
+          </button>
         </div>
         <div className="chipline loop" aria-label="Estate fees">
           <div className="lt">

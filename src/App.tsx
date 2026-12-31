@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
+import { Toaster } from "sonner";
 import "./styles/App.css";
 import { EnvironmentBadge } from "./components/EnvironmentBadge";
 import eldoraLogo from "@/assets/images/eldora-logo.svg";
@@ -59,6 +60,7 @@ function App() {
         />
       </Routes>
       <EnvironmentBadge />
+      <Toaster position="bottom-center" closeButton theme="light" />
     </BrowserRouter>
   );
 }

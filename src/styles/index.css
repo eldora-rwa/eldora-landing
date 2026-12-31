@@ -10,12 +10,12 @@
 
 @font-face {
   font-family: "PP Eiko";
-  src: url("./assets/fonts/AbhayaLibre-Regular.ttf");
+  src: url("../assets/fonts/AbhayaLibre-Regular.ttf");
 }
 
 @font-face {
   font-family: "DM Sans";
-  src: url("./assets//fonts/DMSANS_REGULAR.ttf");
+  src: url("../assets/fonts/DMSANS_REGULAR.ttf");
 }
 
 @custom-variant dark (&:is(.dark *));

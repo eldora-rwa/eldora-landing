@@ -31,14 +31,14 @@ export function BusinessHero() {
   return (
     <HeroFrame business partners={<PartnerStrip />}>
       <h1>
-        Get paid in crypto.
+        Get paid in crypto
         <br />
-        Pay in any currency.
+        Pay in any currency
       </h1>
       <p className="lead" data-hero>
-        A multi-currency account for crypto companies. <br />
+        A multi-currency account for crypto companies <br />
         Receive stablecoins, pay your team and suppliers in 7 currencies, and
-        grow idle treasury in your own wallet.
+        grow idle treasury in your own wallet
       </p>
       <div className="ctas" data-hero>
         <a className="btn btn-blue" href={businessWaitlist}>
