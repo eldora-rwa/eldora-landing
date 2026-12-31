@@ -1,18 +1,13 @@
 import { useEffect, useRef } from "react";
 
-export function AsciiRipple() {
+export function AsciiRipple({ dots = false }: { dots?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
     const box = canvas?.parentElement;
     const ctx = canvas?.getContext("2d");
-    if (
-      !canvas ||
-      !box ||
-      !ctx ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (!canvas || !box || !ctx) return;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0,
       visible = false;
     let width = 0,
@@ -38,6 +33,7 @@ export function AsciiRipple() {
       pointer = null;
     };
     const click = (event: PointerEvent) => {
+      if (reducedMotion.matches) return;
       move(event);
       if (pointer) drops.push({ ...pointer, at: performance.now() });
     };
@@ -60,16 +56,30 @@ export function AsciiRipple() {
             n += Math.max(0, 1 - Math.abs(distance - wave) / 24) * 0.6;
           }
           n = Math.min(1, n);
+          if (dots) {
+            const edge = Math.abs((2 * x) / width - 1);
+            ctx.fillStyle = "white";
+            ctx.globalAlpha = (0.06 + edge * 0.34) * (0.24 + n * 0.76);
+            ctx.beginPath();
+            ctx.arc(x, y, 0.7 + n * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
           ctx.fillStyle = `rgba(255,255,255,${Math.min(0.25, n * d * 0.22)})`;
           ctx.fillText(" .·:-=+*#%@"[Math.floor(n * 10)], x, y);
         }
       frame = requestAnimationFrame(draw);
     };
+    const syncMotion = () => {
+      cancelAnimationFrame(frame);
+      if (reducedMotion.matches) ctx.clearRect(0, 0, width, height);
+      else if (visible) frame = requestAnimationFrame(draw);
+    };
     const observer = new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
-      cancelAnimationFrame(frame);
-      if (visible) frame = requestAnimationFrame(draw);
+      syncMotion();
     });
+    reducedMotion.addEventListener("change", syncMotion);
     resize();
     observer.observe(box);
     box.addEventListener("pointermove", move);
@@ -78,12 +88,13 @@ export function AsciiRipple() {
     window.addEventListener("resize", resize);
     return () => {
       observer.disconnect();
+      reducedMotion.removeEventListener("change", syncMotion);
       cancelAnimationFrame(frame);
       box.removeEventListener("pointermove", move);
       box.removeEventListener("pointerleave", leave);
       box.removeEventListener("pointerdown", click);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [dots]);
   return <canvas ref={canvasRef} aria-hidden="true" />;
 }
